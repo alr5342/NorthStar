@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NORTH STAR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <div class="sky-world">
+      <div class="sky-gradient"></div>
+      <div class="sky-vignette"></div>
+      <div class="sky-noise"></div>
+
+      <div class="star-field star-field-far"></div>
+      <div class="star-field star-field-mid"></div>
+      <div class="star-field star-field-near"></div>
+
+      <div id="sparkle-layer" class="sparkle-layer"></div>
+      <div id="shooting-star-layer" class="shooting-star-layer"></div>
+      <div id="constellation-layer" class="constellation-layer"></div>
+
+      <div class="foreground-layer">
+        <img src="Images/leftTrees.png" alt="" class="tree tree-left" />
+        <img src="Images/rightTrees.png" alt="" class="tree tree-right" />
+      </div>
+
+      <header class="site-header">
+        <div class="brand-lockup">
+          <h1>NORTH STAR</h1>
+        </div>
+      </header>
+
+      <section id="main-overlay" class="overlay overlay-active">
+        <div class="main-ui">
+          <label class="task-label" for="task-input">Task</label>
+          <input
+            id="task-input"
+            class="task-input"
+            type="text"
+            maxlength="100"
+            placeholder="Finish my history discussion post"
+          />
+          <div class="main-actions">
+            <button id="begin-session-btn" class="primary-action">Begin Session</button>
+          </div>
+          <p id="setup-error" class="inline-message error-message"></p>
+        </div>
+      </section>
+
+      <section id="session-overlay" class="overlay">
+        <div class="session-ui">
+          <div class="session-top-row">
+            <button id="exit-btn" class="text-btn">Exit Early</button>
+          </div>
+
+          <div class="session-center">
+            <p class="session-kicker">Current Task</p>
+            <h2 id="focus-task-title" class="session-task-title">Task Title</h2>
+            <div class="active-progress">
+              <span id="currentConstellationName" class="active-constellation-name">Cancer</span>
+              <span id="currentProgressText">0 / 5</span>
+            </div>
+          </div>
+
+          <div class="session-bottom-row">
+            <div class="minimal-metrics">
+              <span id="break-count" class="metric">Breaks: 0</span>
+              <span id="away-time" class="metric">Away: 0s</span>
+            </div>
+            <button id="complete-task-btn" class="secondary-action complete-task-btn">Complete Task</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="status-overlay" class="overlay">
+        <div class="status-shell">
+          <h2 id="status-title" class="status-title">Session Complete</h2>
+          <p id="status-message" class="status-message"></p>
+          <button id="status-close-btn" class="text-btn status-btn">Return to Sky</button>
+        </div>
+      </section>
+
+      <section id="intro-overlay" class="intro-overlay">
+        <div id="intro-stars" class="intro-stars" aria-hidden="true"></div>
+
+        <div class="intro-copy">
+          <p class="intro-subtitle">A guiding light for focused work</p>
+        </div>
+
+        <p class="intro-prompt">Click to Start</p>
+      </section>
+    </div>
+
+    <section id="completion-page" class="completion-page hidden">
+      <div class="completion-background"></div>
+      <div class="completion-shell">
+        <div class="completion-header">
+          <h2>Confirm your work</h2>
+        </div>
+
+        <div class="method-toggle">
+          <button id="proof-tab-btn" class="toggle-btn active">Upload Proof</button>
+          <button id="reflection-tab-btn" class="toggle-btn">Write Reflection</button>
+        </div>
+
+        <div id="proof-method" class="method-panel active">
+          <label for="proof-upload">Upload screenshot or photo</label>
+          <input id="proof-upload" type="file" accept="image/*" />
+
+          <label for="proof-caption">Optional caption</label>
+          <textarea
+            id="proof-caption"
+            rows="4"
+            maxlength="220"
+            placeholder="What does this image show?"
+          ></textarea>
+        </div>
+
+        <div id="reflection-method" class="method-panel">
+          <label for="reflection-text">
+            Describe what you completed during this session and what concrete progress you made.
+          </label>
+          <textarea
+            id="reflection-text"
+            rows="8"
+            maxlength="500"
+            placeholder="Be specific about what you finished, improved, or moved forward."
+          ></textarea>
+          <p id="reflection-count" class="char-count">0 / 120 minimum</p>
+        </div>
+
+        <button id="submit-checkin-btn" class="primary-action full-width-btn">Submit Check-In</button>
+        <p id="completion-error" class="inline-message error-message"></p>
+      </div>
+    </section>
+
+    <div id="processing-screen" class="processing-screen hidden">
+      <div class="processing-shell">
+        <div class="processing-orbit"></div>
+        <h2 id="processing-title">Reviewing session...</h2>
+        <p id="processing-text">Updating your sky...</p>
+      </div>
+    </div>
+
+    <div id="exit-modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-shell">
+        <h3>End this session?</h3>
+        <p>
+          Leaving now will fail this session. You will lose progress toward your current constellation.
+          Completed constellations will remain.
+        </p>
+        <div class="modal-actions">
+          <button id="stay-btn" class="text-btn">Stay in Session</button>
+          <button id="confirm-exit-btn" class="danger-action">End Session</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <audio id="ding-sfx" preload="auto">
+    <source src="Sound/dingSFX.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
